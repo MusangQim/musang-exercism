@@ -1,24 +1,46 @@
 #!/usr/bin/env bash
 
-# The following comments should help you get started:
-# - Bash is flexible. You may use functions or write a "raw" script.
-#
-# - Complex code can be made easier to read by breaking it up
-#   into functions, however this is sometimes overkill in bash.
-#
-# - You can find links about good style and other resources
-#   for Bash in './README.md'. It came with this exercise.
-#
-#   Example:
-#   # other functions here
-#   # ...
-#   # ...
-#
-#   main () {
-#     # your main function code here
-#   }
-#
-#   # call main with all of the positional arguments
-#   main "$@"
-#
-# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***
+square_of_sum()
+{
+    local number=$1
+    local s
+    local calculation
+
+    s=$((number * (number + 1) / 2))
+    calculation=$((s * s))
+    echo "$calculation"
+}
+
+sum_of_squares()
+{
+    local number=$1
+    local calculation
+
+    calculation=$((number * (number + 1) * (2 * number + 1) / 6))
+    echo "$calculation"
+}
+
+difference_of_squares()
+{
+    local number=$1
+    local sum_result
+    local square_result
+    local calculation
+
+    sum_result=$(sum_of_squares "$number")
+    square_result=$(square_of_sum "$number")
+    calculation=$((square_result - sum_result))
+    echo "$calculation"
+}
+
+case "$1" in 
+    square_of_sum)
+        square_of_sum "$2"
+        ;;
+    sum_of_squares)
+        sum_of_squares "$2"
+        ;;
+    difference)
+        difference_of_squares "$2"
+        ;;
+esac
