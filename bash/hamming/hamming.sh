@@ -1,24 +1,30 @@
 #!/usr/bin/env bash
 
-# The following comments should help you get started:
-# - Bash is flexible. You may use functions or write a "raw" script.
-#
-# - Complex code can be made easier to read by breaking it up
-#   into functions, however this is sometimes overkill in bash.
-#
-# - You can find links about good style and other resources
-#   for Bash in './README.md'. It came with this exercise.
-#
-#   Example:
-#   # other functions here
-#   # ...
-#   # ...
-#
-#   main () {
-#     # your main function code here
-#   }
-#
-#   # call main with all of the positional arguments
-#   main "$@"
-#
-# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***
+hamming() {
+    local i
+    local lhs="$1"
+    local rhs="$2"
+    local distance=0
+
+    if [[ ${#lhs} -ne ${#rhs} ]]
+    then
+        echo "strands must be of equal length"
+        return 1
+    fi
+    for ((i = 0; i < ${#lhs}; i++))
+    do
+        if [[ "${lhs:i:1}" != "${rhs:i:1}" ]]
+        then
+            ((distance++))
+        fi
+    done
+
+    echo "$distance"
+}
+if [[ $# -ne 2 ]]
+then
+    echo "Usage: hamming.sh <string1> <string2>"
+    exit 1
+fi
+
+hamming "$1" "$2"
