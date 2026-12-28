@@ -2,7 +2,8 @@
 
 
 def capitalize_title(title):
-    """Convert the first letter of each word in the title to uppercase if needed.
+    """Convert the first letter of each word in the title
+    to uppercase if needed.
 
     Parameters:
         title (str): Essay title that needs title casing.
@@ -29,10 +30,12 @@ def clean_up_spacing(sentence):
     """Trim any leading or trailing whitespace from the sentence.
 
     Parameters:
-        sentence (str): A sentence to clean of leading and trailing space characters.
+        sentence (str): A sentence to clean of leading
+        and trailing space characters.
 
     Returns:
-        str: A sentence that has been cleaned of leading and trailing space characters.
+        str: A sentence that has been cleaned of leading
+        and trailing space characters.
     """
     return sentence.strip()
 
